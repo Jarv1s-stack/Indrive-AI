@@ -8,7 +8,7 @@
 ## 📸 Preview
 
 <p align="center">
-  <img src="./assets/preview.png" alt="Project Preview" width="800"/>
+  <img src="./preview.png" alt="Project Preview" width="800"/>
 </p>
 
 ---
