@@ -1,5 +1,4 @@
 // js/chat.js
-const DEEPSEEK_API_KEY = 'sk-0674f0a008bc4e75adc54e19f7420b7d';
 const DEEPSEEK_URL = 'https://api.deepseek.com/v1/chat/completions';
 
 let chatOpen = false;
@@ -43,7 +42,7 @@ export async function sendChatMessage() {
     const reply = await callDeepSeek(text, context);
     appendMessage('assistant', reply);
   } catch (err) {
-    appendMessage('assistant', 'Could not connect to AI. Please check your network and try again.');
+    appendMessage('assistant', 'AI chat is unavailable in this static demo.');
   } finally {
     if (sendBtn) sendBtn.disabled = false;
   }
@@ -59,24 +58,6 @@ function appendMessage(role, text) {
   container.scrollTop = container.scrollHeight;
 }
 
-async function callDeepSeek(userMessage, context) {
-  const response = await fetch(DEEPSEEK_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + DEEPSEEK_API_KEY
-    },
-    body: JSON.stringify({
-      model: 'deepseek-chat',
-      messages: [
-        { role: 'system', content: 'You are an AI assistant for the inVision U admissions platform. Context: ' + context },
-        { role: 'user', content: userMessage }
-      ],
-      temperature: 0.7,
-      max_tokens: 600
-    })
-  });
-  if (!response.ok) throw new Error('HTTP ' + response.status);
-  const data = await response.json();
-  return data.choices[0].message.content;
+async function callDeepSeek() {
+  throw new Error('AI chat is unavailable in this static demo.');
 }
